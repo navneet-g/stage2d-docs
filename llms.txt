@@ -383,7 +383,7 @@ Prefer these ready-to-use `rig: charai` IDs (or override with custom `=== @chara
 | `niche_pf_guest` | `marcus` | Marcus (Skeptical Saver) | `full` | `threequarter` | `firm` | `am_michael` | Practical, relatable everyday saver asking blunt questions about inflation, cash buffers, and risk. |
 | `niche_pf_quant` | `victor` | Victor (Quant Analyst) | `full` | `threequarter` | `plain` | `bm_george` | Dry, data-driven analyst citing historical drawdowns, fee drag, and tax efficiency. |
 | `niche_ai_instructor` | `priya` | Priya (AI Instructor) | `full` | `threequarter` | `calm` | `af_heart` | Crisp technical instructor who turns complex ML and RAG architectures into memorable mental models. |
-| `niche_ai_builder` | `devon` | Devon (ML Engineer) | `full` | `threequarter` | `excited` | `am_adam` | Pragmatic builder focused on latency, evals, quantization, and shipping local-first models. |
+| `niche_ai_builder` | `devon` | Devon (ML Engineer) | `full` | `threequarter` | `excited` | `am_fenrir` | Pragmatic builder focused on latency, evals, quantization, and shipping local-first models. |
 | `niche_ai_bot` | `aria9` | Aria-9 (AI Lab Bot) | `full` | `threequarter` | `plain` | `af_sarah` | Witty studio lab assistant delivering concise benchmark comparisons and prompt templates. |
 | `niche_st_founder` | `jordan` | Jordan (Founder) | `full` | `threequarter` | `excited` | `am_michael` | High-agency startup builder who prizes customer calls, fast shipping, and real MRR traction. |
 | `niche_st_ops` | `claire` | Claire (Product Lead) | `full` | `threequarter` | `calm` | `af_bella` | Sharp product strategist balancing retention metrics, onboarding clarity, and roadmap focus. |
@@ -395,7 +395,7 @@ Prefer these ready-to-use `rig: charai` IDs (or override with custom `=== @chara
 | `niche_sh_host` | `nora` | Nora (Habit Architect) | `full` | `threequarter` | `calm` | `bf_emma` | Calm, reflective essayist teaching behavioral loops, friction design, and quiet consistency. |
 | `niche_sh_coach` | `sam` | Sam (Mindset Coach) | `full` | `threequarter` | `firm` | `bm_george` | Encouraging coach turning vague resolutions into concrete five-minute daily cues. |
 | `niche_sh_guide` | `meera` | Meera (Mindfulness Guide) | `full` | `threequarter` | `whisper` | `af_heart` | Serene mindfulness teacher guiding breath resets, emotional grounding, and calm focus. |
-| `niche_ft_coach` | `tarek` | Tarek (Strength Coach) | `full` | `threequarter` | `excited` | `am_adam` | Energetic evidence-based coach cutting through gym bro myths with simple overload programming. |
+| `niche_ft_coach` | `tarek` | Tarek (Strength Coach) | `full` | `threequarter` | `excited` | `am_fenrir` | Energetic evidence-based coach cutting through gym bro myths with simple overload programming. |
 | `niche_ft_nutr` | `chloe` | Chloe (Sports Nutritionist) | `full` | `threequarter` | `calm` | `af_bella` | Clear registered dietitian explaining protein targets, hydration, and realistic meal prep. |
 | `niche_dv_lead` | `kenji` | Kenji (Staff Engineer) | `full` | `threequarter` | `calm` | `am_michael` | Methodical systems architect focused on p95 latency, caching discipline, and clean abstractions. |
 | `niche_dv_sre` | `zara` | Zara (Principal SRE) | `full` | `threequarter` | `firm` | `af_bella` | Incisive reliability engineer who shares outage postmortems, alerts, and rollout safeguards. |
@@ -404,8 +404,8 @@ Prefer these ready-to-use `rig: charai` IDs (or override with custom `=== @chara
 | `niche_ca_manager` | `hannah` | Hannah (Hiring Mgr) | `full` | `threequarter` | `firm` | `af_bella` | Sharp yet fair hiring manager probing ownership, trade-offs, and measurable impact. |
 | `niche_ca_cand` | `mateo` | Mateo (Candidate) | `full` | `threequarter` | `calm` | `am_michael` | Thoughtful senior candidate learning to turn nerve-wracking interview prompts into crisp STAR+ stories. |
 | `niche_tr_host` | `sofia` | Sofia (Traveler) | `full` | `threequarter` | `excited` | `af_heart` | Curious city-break explorer finding affordable transit hacks, side-street cafes, and hidden viewpoints. |
-| `niche_tr_guide` | `diego` | Diego (City Guide) | `full` | `threequarter` | `calm` | `am_adam` | Laid-back local guide sharing neighborhood pacing, off-peak windows, and authentic food spots. |
-| `niche_gm_host1` | `kai` | Kai (Podcast Host) | `full` | `threequarter` | `excited` | `am_adam` | Sharp, energetic co-op podcast host championing inventive indie mechanics over bloated sequels. |
+| `niche_tr_guide` | `diego` | Diego (City Guide) | `full` | `threequarter` | `calm` | `am_fenrir` | Laid-back local guide sharing neighborhood pacing, off-peak windows, and authentic food spots. |
+| `niche_gm_host1` | `kai` | Kai (Podcast Host) | `full` | `threequarter` | `excited` | `am_fenrir` | Sharp, energetic co-op podcast host championing inventive indie mechanics over bloated sequels. |
 | `niche_gm_host2` | `riya` | Riya (Co-Host) | `full` | `threequarter` | `excited` | `af_heart` | Witty, analytical co-host dissecting game art direction, pacing, and player-time respect. |
 | `niche_gm_indie` | `pixel` | Pixel (Indie Dev) | `full` | `threequarter` | `calm` | `am_michael` | Scrappy solo game creator explaining tight core loops, playtest surprises, and pixel polish. |
 
