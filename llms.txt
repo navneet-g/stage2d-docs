@@ -7,13 +7,16 @@
 
 When generating a Stage2D script, **never settle for bare talking heads or generic text cards**. Use the full rendering power of **CharAI v2** + **Remotion v4** + **Stage2D choreography**:
 
-1. **Prefer `rig: charai` characters (NOT legacy `rig: vector`):** Legacy vector avatars (`avatar_host_alex`, `avatar_genx_sam`) do **not** animate `action=` gestures or rich outfits/props. Always pick from the **29 built-in CharAI v2 characters** below or declare bespoke **`=== @character <alias>`** CharAI v2 rigs with `framing=full` (head-to-toe!), `framing=mid` (knee-up + hands/props), or `framing=bust` (waist-up close host).
-2. **Choreograph the stage (`@cast` & `@scene` motion):** Add `enter=`, `loop=`, `exit=`, `easing=`, and `toOffsetX=`/`toOffsetY=`/`toScale=` keyframes on cast, animated foreground props (`foregroundProp=... propLoop=bob`), and graphic overlays so every frame feels alive.
-3. **Use `verticalLayout: split_vertical` + `two_shot` for 2-host `9:16` reels:** In TikTok/Reels/Shorts, 2-speaker debates look dramatic when framed in 50/50 split-screen (`verticalLayout: split_vertical`) with speaker dimming and seam-centered captions.
-4. **Use diverse Remotion animated graphics with exact canonical fields:** Mix `kinetic_headline` (`showSplitArrows: true`), `hand_draw_reveal` (`showPenHand: true`), `animated_chart` (`bar`/`area`/`line` + `warningBadge`), `icon_grid` (12 vector icons, animated fill counter), `comparison_cards` (`left:`/`right:` + `bridgeBadge: vs`), `venn_diagram`, `lower_third`, `stat_pill`, `quote_card` (`title:` + `subtitle:`), and `brand_endcard` (`layout=full_scene`, `headline:`, `tagline:`, `handle:`).
-5. **Pick valid emotions, transitions & held props only:** Valid beat emotions are **only** `neutral`, `happy`, `angry`, `sad`, `surprised`, `smug` (never `[excited]` or `[skeptical]`). Valid transitions are `none`, `fade`, `slide`, `wipe`. Never invent unlisted `wear.hold` props (like `whisk`).
-6. **Design for responsive multi-aspect playback:** In `9:16`, prefer `layout=overlay_top` or `layout=full_scene` for wide graphics (or attach `override 9:16:` rules) so cards sit cleanly above the speaker and caption HUD zone.
-7. **Layer crisp `@sfx` timing:** Pair scene cuts, chart reveals, and punchlines with `whoosh`, `ding`, `pageTurn`, `uiSwitch`, or `vineBoom` at tasteful volumes (`0.25..0.45`).
+1. **Prefer `rig: charai` full-body or mid-shot characters (NOT legacy `rig: vector`):** Legacy vector avatars (`avatar_host_alex`, `avatar_genx_sam`) do **not** animate `action=` gestures or rich outfits/props. Always pick from the **29 built-in CharAI v2 characters** below or declare bespoke **`=== @character <alias>`** CharAI v2 rigs with **`framing=full`** (head-to-toe grounded body with shoes, full-arm gestures, `action=walk_in`, `cheer`, `recoil`, `stepback`, `wave`, `explain`, `count`, `facepalm`) or `framing=mid` / `framing=bust`.
+2. **Use the right `@graphic` layout for zero overlap (`split_right` vs `full_scene` vs `overlay_top`):**
+   - Use **`layout=split_right`** for ALL rich/tall graphics (`kinetic_headline`, `hand_draw_reveal`, `animated_chart`, `icon_grid`, `venn_diagram`). In `16:9` it renders side-by-side; in `9:16` it automatically renders as a clean **top 46% graphic + bottom 52% grounded character** split with zero head overlap!
+   - Use **`layout=full_scene`** for dramatic full-screen editorial slides (`comparison_cards`, `brand_endcard`, or full-screen hero charts) — Stage2D centers them automatically over a clean themed backdrop.
+   - Reserve **`layout=overlay_top`** strictly for compact banners (`stat_pill`, `lower_third`, `quote_card`). Do **NOT** override tall charts/cards to `layout=overlay_top`!
+3. **Use `verticalLayout: split_vertical` + `two_shot` for 2-character debates & reactions:** Whenever 2 characters appear together (e.g. presenter + skeptic), set `verticalLayout: split_vertical` in frontmatter and alternate `camera=two_shot` (both characters visible together in 50/50 split-screen with active-speaker spotlight!) with `camera=split_with_graphic` (presenter + top/side Remotion slide!).
+4. **Keep cast scale & prop placement clean and grounded:** Default `@cast` to `scale=1` (stay within `0.95..1.12`) and omit manual `propOffsetX`/`propOffsetY` unless fine-tuning on the Stage2D canvas. Add subtle, cinematic choreography (`toOffsetX=20`, `toScale=1.06`, `loop=float`, `propLoop=bob|sway`, `enter=fade` or `enter=slide_up` with snappy `enterDur=0.25`).
+5. **Use diverse Remotion animated graphics with exact canonical fields:** Mix `kinetic_headline` (`showSplitArrows: true`), `hand_draw_reveal` (`showPenHand: true`), `animated_chart` (`bar`/`area`/`line` + `warningBadge`), `icon_grid` (12 vector icons, animated fill counter), `comparison_cards` (`left:`/`right:` + `bridgeBadge: vs`), `venn_diagram`, `lower_third`, `stat_pill`, `quote_card` (`title:` + `subtitle:`), and `brand_endcard` (`layout=full_scene`, `headline:`, `tagline:`, `handle:`).
+6. **Pick valid emotions, transitions & held props only:** Valid beat emotions are **only** `neutral`, `happy`, `angry`, `sad`, `surprised`, `smug` (never `[excited]` or `[skeptical]`). Valid transitions are `none`, `fade`, `slide`, `wipe`. Never invent unlisted `wear.hold` props (like `whisk`).
+7. **Layer crisp `@sfx` timing:** Pair scene cuts, chart reveals, and punchlines with `whoosh`, `ding`, `pageTurn`, `uiSwitch`, or `vineBoom` at tasteful volumes (`0.25..0.42`).
 
 ## 1. MECE 4-Domain Architecture
 
@@ -132,22 +135,22 @@ Cue headers:
 
 Indented responsive overrides (under `@graphic` or `@broll`):
 ```txt
-  override 9:16: layout=overlay_top offsetY=-24 scale=0.92 hidden=false
+  override 9:16: layout=split_right scale=0.96 hidden=false
   override 1:1: layout=full_scene hidden=false
 ```
 
 ### All 10 Remotion `@graphic` Templates — Exact Fields & Snippets
 
-| Template | Best Layout | Visual Effect | Canonical Fields |
+| Template | Best Layout (16:9 & 9:16) | Visual Effect | Canonical Fields |
 | --- | --- | --- | --- |
-| `kinetic_headline` | `overlay_top` / `split_right` | Bold slam-in headline with optional split arrows & VS badge | `topLine`, `vsLabel?`, `bottomLine?`, `showSplitArrows?` (`true`/`false`) |
-| `hand_draw_reveal` | `split_right` / `overlay_center` | Animated whiteboard SVG curve drawn live by a pen hand (`@remotion/paths`) | `textOrPath`, `mode` (`number`\|`svg_path`), `showPenHand` (`true`/`false`), `sublabel?` |
-| `animated_chart` | `split_right` / `overlay_top` | Spring-animated line, area, or bar chart with callout badge | `chartType` (`line`\|`area`\|`bar`), `title`, `points:` (or `point:`), `warningBadge?`, `disclaimer?` |
-| `icon_grid` | `split_right` / `overlay_top` | Toggle-animated icon matrix counting filled vs empty icons | `toggleLeft`, `toggleRight`, `rows` (`1..6`), `cols` (`1..8`), `iconName`, `filledEndCount`, `caption?`, `disclaimer?` |
-| `comparison_cards` | `split_right` / `full_scene` | Side-by-side (or stacked `9:16`) X vs Check cards with bridge badge | `leftTitle`, `leftIcon` (`x`\|`check`), `left:` (or `leftItem:`), `rightTitle`, `rightIcon`, `right:` (or `rightItem:`), `bridgeBadge?` (`vs`\|`?`\|`check`) |
-| `venn_diagram` | `split_right` / `overlay_center` | Two overlapping animated circles revealing the sweet-spot center | `leftLabel`, `rightLabel`, `centerLabel`, `headline`, `tagline?` |
-| `lower_third` | `overlay_top` | Editorial lower-third callout banner | `title`, `subtitle?`, `value?` |
-| `stat_pill` | `overlay_top` | Punchy floating KPI / stat badge | `title`, `subtitle?`, `value?` |
+| `kinetic_headline` | `split_right` | Bold slam-in headline with optional split arrows & VS badge | `topLine`, `vsLabel?`, `bottomLine?`, `showSplitArrows?` (`true`/`false`) |
+| `hand_draw_reveal` | `split_right` / `full_scene` | Animated whiteboard SVG curve drawn live by a pen hand (`@remotion/paths`) | `textOrPath`, `mode` (`number`\|`svg_path`), `showPenHand` (`true`/`false`), `sublabel?` |
+| `animated_chart` | `split_right` / `full_scene` | Spring-animated line, area, or bar chart with callout badge | `chartType` (`line`\|`area`\|`bar`), `title`, `points:` (or `point:`), `warningBadge?`, `disclaimer?` |
+| `icon_grid` | `split_right` / `full_scene` | Toggle-animated icon matrix counting filled vs empty icons | `toggleLeft`, `toggleRight`, `rows` (`1..6`), `cols` (`1..8`), `iconName`, `filledEndCount`, `caption?`, `disclaimer?` |
+| `comparison_cards` | `full_scene` / `split_right` | Side-by-side (or stacked `9:16`) X vs Check cards with bridge badge | `leftTitle`, `leftIcon` (`x`\|`check`), `left:` (or `leftItem:`), `rightTitle`, `rightIcon`, `right:` (or `rightItem:`), `bridgeBadge?` (`vs`\|`?`\|`check`) |
+| `venn_diagram` | `split_right` / `full_scene` | Two overlapping animated circles revealing the sweet-spot center | `leftLabel`, `rightLabel`, `centerLabel`, `headline`, `tagline?` |
+| `lower_third` | `overlay_top` | Compact editorial banner | `title`, `subtitle?`, `value?` |
+| `stat_pill` | `overlay_top` | Compact floating KPI / stat badge | `title`, `subtitle?`, `value?` |
 | `quote_card` | `overlay_top` / `split_right` | Styled editorial pull-quote card | `title`, `subtitle?`, `value?` |
 | `brand_endcard` | `full_scene` | Full-canvas branded closing CTA card with handle | `headline`, `tagline?`, `handle` |
 
@@ -156,56 +159,56 @@ Indented responsive overrides (under `@graphic` or `@broll`):
 
 Copy-ready `@graphic` snippets:
 ```txt
-@graphic kinetic_headline layout=overlay_top enter=pop sfx=whoosh
-  topLine: "STOP PAYING CASH"
+@graphic kinetic_headline layout=split_right enter=pop enterDur=0.25 sfx=whoosh
+  topLine: "THE 3% LOOP"
   vsLabel: "VS"
-  bottomLine: "HIDDEN 3% TAX"
+  bottomLine: "NO OPT-OUT"
   showSplitArrows: true
 
-@graphic hand_draw_reveal layout=overlay_center enter=fade sfx=pageTurn
-  textOrPath: "$142,000"
+@graphic hand_draw_reveal layout=split_right enter=fade enterDur=0.25 sfx=pageTurn
+  textOrPath: "25% APR"
   mode: number
   showPenHand: true
-  sublabel: "Lost to compounding fees"
+  sublabel: "Revolving debt compounding curve"
 
-@graphic animated_chart layout=overlay_top enter=slide_up sfx=ding
+@graphic animated_chart layout=split_right enter=slide_up enterDur=0.25 sfx=ding
   chartType: bar
   title: "Every $100 Swipe"
-  warningBadge: "25% APR Trap"
+  warningBadge: "+ 25% APR Debt"
   disclaimer: "Illustrative card economics"
-  points: Store Fee=3, Cashback=1, Bank Keeps=2
+  points: Merchant Fee=3, Cashback=1, Card Spread=2
 
-@graphic icon_grid layout=overlay_top enter=pop sfx=uiSwitch
-  toggleLeft: "CASH"
-  toggleRight: "CARD"
+@graphic icon_grid layout=split_right enter=pop enterDur=0.25 sfx=uiSwitch
+  toggleLeft: "MERCHANT"
+  toggleRight: "SHOPPER"
   rows: 2
   cols: 5
   iconName: dollar
-  filledEndCount: 3
-  caption: "Hidden 3% built into every shelf price"
+  filledEndCount: 5
+  caption: "Faster checkout + rewards lock in both sides"
 
-@graphic comparison_cards layout=full_scene enter=slide_up sfx=vineBoom
+@graphic comparison_cards layout=full_scene enter=slide_up enterDur=0.25 sfx=vineBoom
   leftTitle: "Paying Cash"
   leftIcon: x
-  left: "Pays 100% Marked-Up Price", "Gets $0 Cashback"
-  rightTitle: "Card (Autopay Full)"
+  left: "Pays 3% Marked-Up Price", "Gets $0 Cashback", "Subsidizes Card Users"
+  rightTitle: "Card (Paid in Full)"
   rightIcon: check
-  right: "Pays Same Shelf Price", "Claws Back 2% Every Time"
+  right: "Pays Same Shelf Price", "Claws Back 1%+ Cashback", "Zero Interest Paid"
   bridgeBadge: vs
 
-@graphic venn_diagram layout=overlay_center enter=zoom_in sfx=ding
-  leftLabel: "Rewards"
-  rightLabel: "Autopay"
+@graphic venn_diagram layout=split_right enter=zoom_in enterDur=0.25 sfx=ding
+  leftLabel: "3% Fees"
+  rightLabel: "25% APR"
   centerLabel: "WIN"
-  headline: "The Zero-Interest Sweet Spot"
-  tagline: "Never carry a balance"
+  headline: "How Card Networks Always Win"
+  tagline: "Interchange spread + revolving debt"
 
-@graphic quote_card layout=overlay_top enter=fade sfx=uiSwitch
-  title: "Take the 2%. Pay $0 interest."
-  subtitle: "Wealth Playbook"
+@graphic quote_card layout=overlay_top enter=fade enterDur=0.25 sfx=uiSwitch
+  title: "The 3% is already in the price tag."
+  subtitle: "Claw back 1%+ and autopay in full"
   value: "Rule #1"
 
-@graphic brand_endcard layout=full_scene enter=fade sfx=whoosh
+@graphic brand_endcard layout=full_scene enter=fade enterDur=0.3 sfx=whoosh
   headline: "FOLLOW FOR MORE"
   tagline: "Hidden Math Behind Your Money"
   handle: "@yourhandle"
@@ -215,7 +218,7 @@ Copy-ready `@graphic` snippets:
 
 - **Emotions:** `neutral`, `happy`, `angry`, `sad`, `surprised`, `smug`
 - **Poses:** `idle`, `explain`, `point`, `shrug`, `laugh`, `think`
-- **CharAI Beat Actions (`action=`):** `explain`, `thumbsup`, `clap`, `count`, `shrug`, `think`, `hi`, `nod`, `dismiss`, `fistpump`, `facepalm`, `checkwatch`, `namaste`, `scratchhead`, `armscrossed`, `handsonhips`, `bow`, `jumpjoy`, `beckon`, `shakehead`
+- **CharAI Beat Actions (`action=`):** `explain`, `thumbsup`, `clap`, `count`, `shrug`, `think`, `hi`, `nod`, `dismiss`, `fistpump`, `facepalm`, `checkwatch`, `namaste`, `scratchhead`, `armscrossed`, `handsonhips`, `bow`, `jumpjoy`, `beckon`, `shakehead`, `stepback`, `walk_in`, `wave`, `cheer`, `recoil`, `crouch`
 - **CharAI Held Props (`wear.hold` / `wear.hold2`):** `none`, `mic`, `coffee`, `clipboard`, `tablet`, `book`, `phone`, `flask`, `kettle`, `lantern`, `magnifier`, `tray`, `parchment`, `spyglass`, `guitar`, `umbrella`, `coffeepot`, `paintbrush`, `wrench`, `cards`, `basketball`, `skateboard`, `shield`, `staff`, `torch`
 - **Camera modes:** `auto`, `wide`, `closeup_speaker`, `two_shot`, `split_vertical`, `split_with_graphic`
 - **Hybrid visual modes:** `avatar`, `camera`, `camera_split_avatar`, `camera_pip_avatar`
@@ -339,7 +342,7 @@ Prefer these ready-to-use `rig: charai` IDs (or override with custom `=== @chara
 
 ## 9. Copy-Ready Production Examples (Validated `.stage2d` v2)
 
-### A. Single-File Solo Explainer (`stage2d: 2`, CharAI v2 + Choreography)
+### A. Single-File Solo Explainer (`stage2d: 2`, Full-Body CharAI v2 + Choreography)
 ```stage2d
 ---
 stage2d: 2
@@ -359,19 +362,18 @@ rig: charai
 personality: balanced
 persona: "Sharp, calm explainer who uses real numbers and zero hype."
 voice: kokoro af_bella speed=1.0 pitch=0 lang=en-US
-@charai framing=mid view=threequarter talkStyle=calm action=explain
-@charai-skin {"look":"v2","body":{"height":1.7,"weight":0.16},"skin":"#e0ac86","face":{"glasses":"#1e3a5f","smile":0.28},"hair":{"style":"bob","color":"#2b1f1b"},"wear":{"top":{"color":"#0f2544","sleeves":1.8,"length":0.62,"lapel":true,"under":"#f7f3ea"},"legs":{"color":"#1b2638"},"hold":{"type":"clipboard","color":"#c89b3c"}}}
+@charai framing=full view=threequarter talkStyle=calm action=explain
+@charai-skin {"look":"v2","body":{"height":1.7,"weight":0.16},"skin":"#e0ac86","face":{"glasses":"#1e3a5f","smile":0.28},"hair":{"style":"bob","color":"#2b1f1b"},"wear":{"top":{"color":"#0f2544","sleeves":1.8,"length":0.62,"lapel":true,"under":"#f7f3ea"},"legs":{"color":"#1b2638"},"hold":{"type":"clipboard","color":"#c89b3c"}},"shoes":{"style":"shoe","color":"#1b2638"}}
 
 === Opening Hook
 @scene id=scene_hook backdrop=trading_floor_desk transition=none duration=0 foregroundProp=ticker_monitor propLoop=bob
-@cast elena x=-0.42 y=1 scale=1 z=2 facing=right enter=slide_left loop=float easing=ease_out
-ELENA [surprised, point, split_with_graphic, action=shakehead, pause=420, id=beat_1]: Stop leaving your emergency fund in zero-interest checking.
-@graphic animated_chart layout=overlay_top anchor=beat_1 pct=0..1 enter=slide_up id=mg_chart_1
+@cast elena x=-0.42 y=1 scale=1 z=2 facing=right toScale=1.05 easing=ease_out
+ELENA [surprised, point, split_with_graphic, action=walk_in, pause=420, id=beat_1]: Stop leaving your emergency fund in zero-interest checking.
+@graphic animated_chart layout=split_right anchor=beat_1 pct=0..1 enter=slide_up enterDur=0.25 id=mg_chart_1
   chartType: area
   title: "Cash vs Index (10Y)"
   warningBadge: "Inflation Drag"
   points: Y1=10, Y5=24, Y10=52
-  override 9:16: layout=overlay_top scale=0.95
 @sfx whoosh anchor=beat_1 offset=0.15 volume=0.4 source=remotion_sfx id=sfx_1
 ```
 
@@ -392,111 +394,137 @@ voice: kokoro am_michael speed=1.0 pitch=0 lang=en-US
 @charai-skin {"look":"v2","body":{"height":1.76,"weight":0.34,"muscle":0.22},"skin":"#dda682","face":{"beard":"stubble","beardColor":"#2b201a","smile":0.38},"hair":{"style":"short","color":"#2b201a"},"hat":{"type":"chef","color":"#faf6ee","band":"#d6cfc2"},"wear":{"top":{"color":"#faf6ee","sleeves":1.35,"length":0.5,"buttons":3,"double":true},"apron":"#c8552e","legs":{"color":"#2c3038"},"hold":{"type":"kettle","color":"#b87333"}},"shoes":{"style":"shoe","color":"#2b201a"}}
 ```
 
-### C. Full-Capability SOTA 9:16 Debate Reel ("Stop Paying Cash — The 3% Tax")
-Showcases **two custom CharAI v2 rigs** (`framing=mid` + `framing=full` with outfits & valid held props), `verticalLayout: split_vertical` + `two_shot` debate beats, stage choreography (`enter=`, `loop=`, `propLoop=`), `kinetic_headline`, `hand_draw_reveal`, `icon_grid`, `animated_chart`, `comparison_cards`, `quote_card`, `brand_endcard` (`layout=full_scene`), and timed `@sfx`:
+### C. Flagship SOTA Script — "Why You Can't Escape Credit Cards" (Pitch Deck Setting)
+Demonstrates **full-body CharAI v2 rigs** (`framing=full` with suits, shoes, held `clipboard`/`phone`, `walk_in`, `beckon`, `explain`, `count`, `cheer`, `recoil`, `facepalm`, `thumbsup`), **`verticalLayout: split_vertical` + `two_shot` 50/50 confrontation beats**, non-overlapping **`layout=split_right`** Remotion slides (`kinetic_headline`, `icon_grid`, `animated_chart`, `hand_draw_reveal`, `venn_diagram`), centered **`layout=full_scene`** editorial slides (`comparison_cards`, `brand_endcard`), compact **`layout=overlay_top`** (`quote_card`), animated stage props (`whiteboard_easel`, `ticker_monitor`, `briefcase_folio`, `desk_mic`), and crisp `@sfx` timing:
 ```stage2d
 ---
 stage2d: 2
-title: "Stop Paying Cash (The Hidden 3% Tax)"
+title: "Why It Is Impossible Not To Use Credit Cards"
 aspect: 9:16
 verticalLayout: split_vertical
+fps: 30
 theme: creator_dark_amber
 captions: karaoke_pop
+captionHighlight: "#D4A853"
+captionCombineMs: 900
+autoSfx: true
+autoCamera: true
+dimInactive: true
 characters:
-  maya: avatar_custom_maya_fin
-  devon: avatar_custom_devon_skeptic
+  marcus: avatar_custom_marcus_exec
+  maya: avatar_custom_maya_shopper
 ---
 
-=== @character maya
-id: avatar_custom_maya_fin
+=== @character marcus
+id: avatar_custom_marcus_exec
 workspace: local_default
-name: "Maya (Finance Strategist)"
+name: "Marcus (Card Network Exec)"
 rig: charai
 personality: energetic
-persona: "Direct, sharp personal-finance strategist who exposes hidden fee math."
-voice: kokoro af_bella speed=1.04 pitch=0 lang=en-US
-@charai framing=mid view=threequarter talkStyle=excited action=explain
-@charai-skin {"look":"v2","body":{"height":1.69,"weight":0.16},"skin":"#d8a07a","face":{"glasses":"#eab308","lashes":true,"smile":0.28},"hair":{"style":"wavy","color":"#241b18"},"wear":{"top":{"color":"#172554","sleeves":1.8,"length":0.62,"lapel":true,"under":"#f8fafc"},"legs":{"color":"#0f172a"},"hold":{"type":"clipboard","color":"#d4a853"}},"shoes":{"style":"shoe","color":"#1e293b"}}
+persona: "Slick credit card executive walking an audience through an internal boardroom pitch deck on why merchants and shoppers are locked into the 3% loop."
+voice: kokoro am_michael speed=1.06 pitch=0 lang=en-US
+@charai framing=full view=threequarter talkStyle=excited action=explain
+@charai-skin {"look":"v2","body":{"height":1.82,"weight":0.22,"muscle":0.22},"skin":"#d8a07a","face":{"glasses":"#d4a853","beard":"stubble","beardColor":"#241b18","smile":0.35},"hair":{"style":"quiff","color":"#241b18"},"wear":{"top":{"color":"#172554","sleeves":1.8,"length":0.64,"lapel":true,"under":"#f8fafc"},"tie":"#d4a853","legs":{"color":"#0f172a","length":1.85},"hold":{"type":"clipboard","color":"#d4a853"}},"shoes":{"style":"shoe","color":"#1e293b"}}
 
-=== @character devon
-id: avatar_custom_devon_skeptic
+=== @character maya
+id: avatar_custom_maya_shopper
 workspace: local_default
-name: "Devon (Cash Purist)"
+name: "Maya (Cash Shopper)"
 rig: charai
 personality: balanced
-persona: "Relatable everyday shopper skeptical of credit card tricks."
-voice: kokoro am_adam speed=1.0 pitch=0 lang=en-US
+persona: "Smart everyday shopper who thinks paying cash avoids credit card fees until the pitch deck proves otherwise."
+voice: kokoro af_bella speed=1.04 pitch=0 lang=en-US
 @charai framing=full view=threequarter talkStyle=firm action=shrug
-@charai-skin {"look":"v2","body":{"height":1.8,"weight":0.28,"muscle":0.2},"skin":"#b87d56","face":{"beard":"stubble","beardColor":"#1d1815","smile":0.1},"hair":{"style":"short","color":"#1d1815"},"wear":{"top":{"color":"#334155","sleeves":1.8,"length":0.44,"collar":"hood"},"legs":{"color":"#1e293b","length":1.85},"hold":{"type":"phone","color":"#0f172a"}},"shoes":{"style":"sneaker","color":"#e2e8f0","sole":"#475569"}}
+@charai-skin {"look":"v2","body":{"height":1.69,"weight":0.16},"skin":"#c68d65","face":{"lashes":true,"smile":0.18},"hair":{"style":"wavy","color":"#1e1612"},"wear":{"top":{"color":"#c8552e","sleeves":1.8,"length":0.48,"collar":"hood"},"legs":{"color":"#1e293b","length":1.85},"hold":{"type":"phone","color":"#0f172a"}},"shoes":{"style":"sneaker","color":"#f1f5f9","sole":"#475569"}}
 
-=== Viral Hook: The Cash Tax
-@scene id=scene_hook backdrop=retro_bank_1983 transition=none duration=0 foregroundProp=desk_mic propLoop=bob
-@cast maya x=-0.42 y=1 scale=1 z=2 facing=right enter=slide_left loop=float easing=ease_out
-@cast devon x=0.42 y=1 scale=1 z=2 facing=left enter=slide_right loop=none easing=ease_out
-MAYA [surprised, point, two_shot, action=beckon, id=b1]: Stop paying cash right now. You are tipping Visa three percent just to buy groceries.
-@graphic kinetic_headline layout=overlay_top anchor=b1 pct=0..1 enter=pop sfx=vineBoom id=mg_hook
-  topLine: "STOP PAYING CASH"
+=== Cold Open: The Boardroom Pitch Deck
+@scene id=scene_pitch_open backdrop=startup_pitch_stage transition=none duration=0 foregroundProp=whiteboard_easel propLoop=sway
+@cast marcus x=-0.42 y=1 scale=1 z=2 facing=right toScale=1.05 easing=ease_out
+@cast maya x=0.42 y=1 scale=1 z=2 facing=left
+MARCUS [smug, point, split_with_graphic, action=walk_in, pause=240, id=b1]: Welcome to our internal credit card pitch deck. Today I will prove why opting out of our cards is mathematically impossible.
+@graphic kinetic_headline layout=split_right anchor=b1 pct=0..1 enter=pop enterDur=0.25 sfx=vineBoom id=mg_hook
+  topLine: "THE 3% LOOP"
   vsLabel: "VS"
-  bottomLine: "HIDDEN 3% TAX"
+  bottomLine: "NO OPT-OUT"
   showSplitArrows: true
-@sfx vineBoom anchor=b1 offset=0.1 volume=0.40 source=remotion_sfx id=sfx_hook
-DEVON [surprised, shrug, two_shot, action=shrug, id=b2]: Wait — what? I use cash so I avoid card fees!
-MAYA [smug, laugh, split_with_graphic, action=shakehead, id=b3]: That is the biggest lie in your wallet. Watch the math draw itself.
-@graphic hand_draw_reveal layout=overlay_top anchor=b3 pct=0..1 enter=fade sfx=pageTurn id=mg_draw
-  textOrPath: "$1,200/YR"
-  mode: number
-  showPenHand: true
-  sublabel: "Hidden swipe markup per household"
+@sfx vineBoom anchor=b1 offset=0.12 volume=0.40 source=remotion_sfx id=sfx_hook
+MAYA [surprised, shrug, two_shot, action=recoil, pause=220, id=b2]: Wait — you are literally showing me the trap right on your presentation board?
+MARCUS [happy, explain, two_shot, action=beckon, pause=200, id=b3]: Because once you see slide one, you will realize your wallet never even got a vote.
 
-=== The Rigged Swipe Economics
-@scene id=scene_pitch backdrop=startup_pitch_stage transition=wipe duration=0.3 foregroundProp=whiteboard_easel propLoop=sway
-@cast maya x=-0.42 y=1 scale=1 z=2 facing=right toOffsetX=28 toScale=1.06 easing=ease_in_out
-@cast devon x=0.42 y=1 scale=1 z=2 facing=left
-MAYA [happy, explain, two_shot, action=explain, id=b4]: Every tap bakes merchant fees right into the shelf price.
-@graphic icon_grid layout=overlay_top anchor=b4 pct=0..1 enter=pop sfx=uiSwitch id=mg_grid
-  toggleLeft: "SHELF"
-  toggleRight: "FEE"
+=== Slide 1: Value for Merchants, Bait for Shoppers
+@scene id=scene_value_bait backdrop=retro_bank_1983 transition=wipe duration=0.28 foregroundProp=ticker_monitor propLoop=bob
+@cast marcus x=-0.42 y=1 scale=1 z=2 facing=right toOffsetX=18 toScale=1.05 easing=ease_in_out
+@cast maya x=0.42 y=1 scale=1 z=2 facing=left
+MARCUS [happy, explain, split_with_graphic, action=explain, pause=240, id=b4]: Slide one: tap to pay makes checkout effortless. Merchants get faster lines and bigger carts, while shoppers get hooked by free points and cashback.
+@graphic icon_grid layout=split_right anchor=b4 pct=0..1 enter=pop enterDur=0.25 sfx=uiSwitch id=mg_grid
+  toggleLeft: "MERCHANTS"
+  toggleRight: "SHOPPERS"
   rows: 2
   cols: 5
   iconName: dollar
-  filledEndCount: 3
-  caption: "3% built into every grocery tag"
-DEVON [angry, point, two_shot, action=scratchhead, id=b5]: Okay, where does that three percent actually go?
-MAYA [smug, explain, split_with_graphic, action=count, id=b6]: Stores pay three percent. You get one back. Banks pocket the spread.
-@graphic animated_chart layout=overlay_top anchor=b6 pct=0..1 enter=slide_up sfx=ding id=mg_chart
+  filledEndCount: 5
+  caption: "Frictionless checkout + rewards lock in both sides"
+@sfx uiSwitch anchor=b4 offset=0.10 volume=0.34 source=remotion_sfx id=sfx_grid
+MAYA [neutral, think, two_shot, action=scratchhead, pause=220, id=b5]: Sounds like everyone wins — merchants sell more and I earn rewards. So where is the catch?
+
+=== Slide 2: The 3% Spread & Interest Goldmine
+@scene id=scene_spread_debt backdrop=finance_slate_studio transition=slide duration=0.28 foregroundProp=briefcase_folio propLoop=bob
+@cast marcus x=-0.42 y=1 scale=1 z=2 facing=right toScale=1.06 easing=ease_in_out
+@cast maya x=0.42 y=1 scale=1 z=2 facing=left
+MARCUS [smug, explain, split_with_graphic, action=count, pause=240, id=b6]: Slide two: we charge the merchant three percent on every swipe, hand you one percent back as cashback, and pocket the spread.
+@graphic animated_chart layout=split_right anchor=b6 pct=0..1 enter=slide_up enterDur=0.25 sfx=ding id=mg_chart
   chartType: bar
-  title: "Every $100 Swipe"
-  warningBadge: "25% APR Trap"
-  points: Store Fee=3, Cashback=1, Bank Keeps=2
-@sfx ding anchor=b6 offset=0.15 volume=0.35 source=remotion_sfx id=sfx_chart
+  title: "Every $100 Card Swipe"
+  warningBadge: "+ Revolving APR"
+  disclaimer: "Illustrative merchant fee & rewards split"
+  points: Merchant Fee=3, Your Cashback=1, Network Keeps=2
+@sfx ding anchor=b6 offset=0.12 volume=0.36 source=remotion_sfx id=sfx_chart
+MARCUS [happy, point, split_with_graphic, action=cheer, pause=240, id=b7]: And because tapping feels painless, people spend more and carry balances — so we collect twenty-five percent interest on top.
+@graphic hand_draw_reveal layout=split_right anchor=b7 pct=0..1 enter=fade enterDur=0.25 sfx=pageTurn id=mg_draw
+  textOrPath: "25% APR"
+  mode: number
+  showPenHand: true
+  sublabel: "Compounding debt interest on unpaid balances"
+@sfx pageTurn anchor=b7 offset=0.12 volume=0.34 source=remotion_sfx id=sfx_draw
+MARCUS [smug, point, split_with_graphic, action=thumbsup, pause=220, id=b8]: Interchange fees on every swipe plus compounding debt interest — the house wins twice.
+@graphic venn_diagram layout=split_right anchor=b8 pct=0..1 enter=zoom_in enterDur=0.25 sfx=ding id=mg_venn
+  leftLabel: "3% Fees"
+  rightLabel: "25% APR"
+  centerLabel: "WE WIN"
+  headline: "The Double-Dip Engine"
+  tagline: "Swipe spread + revolving interest"
+MAYA [angry, shrug, two_shot, action=shakehead, pause=220, id=b9]: Fine! Then I will beat your system by paying strictly in cash.
 
-=== The Plot Twist: Cash Loses
-@scene id=scene_twist backdrop=finance_slate_studio transition=slide duration=0.3 foregroundProp=ticker_monitor propLoop=bob
-@cast maya x=-0.42 y=1 scale=1 z=2 facing=right
-@cast devon x=0.42 y=1 scale=1 z=2 facing=left
-MAYA [angry, shrug, split_with_graphic, action=dismiss, id=b7]: Stores never run two price tags. Cash pays the exact same markup.
-@graphic comparison_cards layout=full_scene anchor=b7 pct=0..1 enter=slide_up sfx=vineBoom id=mg_cmp
-  leftTitle: "You (Paying Cash)"
+=== Slide 3: Why Cash Payers Still Lose
+@scene id=scene_cash_loses backdrop=trading_floor_desk transition=slide duration=0.28 foregroundProp=desk_mic propLoop=bob
+@cast marcus x=-0.42 y=1 scale=1 z=2 facing=right
+@cast maya x=0.42 y=1 scale=1 z=2 facing=left
+MARCUS [smug, shrug, split_with_graphic, action=dismiss, pause=260, id=b10]: Slide three — my favorite. Stores do not print two price tags. They already raised every shelf price by three percent to cover card fees.
+@graphic comparison_cards layout=full_scene anchor=b10 pct=0..1 enter=slide_up enterDur=0.25 sfx=vineBoom id=mg_cmp
+  leftTitle: "Paying Cash"
   leftIcon: x
-  left: "Pays 100% Markup Price", "Gets $0 Cashback"
-  rightTitle: "Autopay Card"
+  left: "Pays 3% Marked-Up Price", "Gets $0 Cashback", "Subsidizes Card Rewards"
+  rightTitle: "Credit Card (Paid in Full)"
   rightIcon: check
-  right: "Pays Same Shelf Price", "Claws Back 1% to 2%"
+  right: "Pays Same Shelf Price", "Claws Back 1%+ Cashback", "$0 Interest With Autopay"
   bridgeBadge: vs
-DEVON [surprised, explain, two_shot, action=facepalm, id=b8]: So paying cash just funds everyone else’s points?
+@sfx vineBoom anchor=b10 offset=0.10 volume=0.40 source=remotion_sfx id=sfx_cmp
+MAYA [surprised, explain, two_shot, action=facepalm, pause=240, id=b11]: So paying cash still pays the three percent markup — and I lose out on my one percent cashback?
 
-=== The Loop-Worthy Outro
+=== Final Slide: Beat The System
 @scene id=scene_outro backdrop=closing_studio transition=fade duration=0.3 foregroundProp=desk_mic
-@cast maya x=-0.42 y=1 scale=1 z=2 facing=right
-@cast devon x=0.42 y=1 scale=1 z=2 facing=left
-MAYA [happy, point, split_with_graphic, action=nod, id=b9]: Bingo. Take the cashback, set autopay in full, and pay zero interest.
-@graphic quote_card layout=overlay_top anchor=b9 pct=0..1 enter=fade sfx=uiSwitch id=mg_quote
-  title: "Take the 2%. Pay $0 interest."
-  subtitle: "Wealth Logic Playbook"
-  value: "Rule #1"
-DEVON [happy, laugh, two_shot, action=thumbsup, id=b10]: Save this before your next grocery run and follow for more!
-@graphic brand_endcard layout=full_scene anchor=b10 pct=0..1 enter=fade sfx=whoosh id=mg_end
+@cast marcus x=-0.42 y=1 scale=1 z=2 facing=right loop=float easing=ease_out
+@cast maya x=0.42 y=1 scale=1 z=2 facing=left
+MARCUS [happy, point, two_shot, action=nod, pause=240, id=b12]: Exactly. Since the three percent is already baked into the price, use a credit card for at least one percent back — and autopay in full so we earn zero interest.
+@graphic quote_card layout=overlay_top anchor=b12 pct=0..1 enter=fade enterDur=0.25 sfx=uiSwitch id=mg_quote
+  title: "Take your 1%+ cashback. Pay $0 interest."
+  subtitle: "Autopay in full every month"
+  value: "THE MOVE"
+@sfx uiSwitch anchor=b12 offset=0.10 volume=0.34 source=remotion_sfx id=sfx_quote
+MAYA [happy, laugh, two_shot, action=clap, pause=200, id=b13]: Game changed. Save this before your next checkout and follow for more hidden money math!
+@graphic brand_endcard layout=full_scene anchor=b13 pct=0..1 enter=fade enterDur=0.3 sfx=whoosh id=mg_end
   headline: "FOLLOW FOR MORE"
   tagline: "Hidden Math Behind Your Money"
   handle: "@wealthlogic"
+@sfx whoosh anchor=b13 offset=0.10 volume=0.36 source=remotion_sfx id=sfx_end
 ```
