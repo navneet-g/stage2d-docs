@@ -1,22 +1,91 @@
-# Stage2D Platform Capabilities & `.stage2d` v2 LLM Guide
+# Stage2D Platform Capabilities & Script Guide
 
 > **Canonical Public URL:** https://raw.githubusercontent.com/navneet-g/stage2d-docs/main/STAGE2D_LLM_GUIDE.md
-> **How to use:** Paste or upload this document into **Gemini Gems**, **ChatGPT Projects**, or **Claude Projects** (or share the public URL above) before asking for a Stage2D video script. Output **ONLY** the requested `.stage2d` content inside a single ```` ```stage2d ```` code block with no commentary before or after.
+> **How to use:** Paste or upload this document into **Gemini Gems**, **ChatGPT Projects**, or **Claude Projects** (or share the public URL above) before asking for a Stage2D video script. Output **ONLY** the requested script inside a single ```` ```stage2d ```` code block with no commentary before or after.
 
-## Director’s Mandate — Aim for Full-Stack SOTA Output
+## 0. Recommended Quick-Start — Stage2D Simple Script (Write 10x Faster!)
 
-When generating a Stage2D script, **never settle for bare talking heads or generic text cards**. Use the full rendering power of **CharAI v2** + **Remotion v4** + **Stage2D choreography**:
+**You do NOT need raw JSON skins, `@cast` coordinates, or verbose `@graphic` blocks to get a SOTA broadcast video.** Stage2D includes a **Smart Auto-Director Compiler** that turns a clean, human-readable **Simple Script** directly into full-body CharAI v2 characters, 50/50 split-screen debates, non-overlapping Remotion motion graphics, animated stage props, camera cuts, and synchronized SFX automatically:
 
-1. **Prefer `rig: charai` full-body or mid-shot characters (NOT legacy `rig: vector`):** Legacy vector avatars (`avatar_host_alex`, `avatar_genx_sam`) do **not** animate `action=` gestures or rich outfits/props. Always pick from the **29 built-in CharAI v2 characters** below or declare bespoke **`=== @character <alias>`** CharAI v2 rigs with **`framing=full`** (head-to-toe grounded body with shoes, full-arm gestures, `action=walk_in`, `cheer`, `recoil`, `stepback`, `wave`, `explain`, `count`, `facepalm`) or `framing=mid` / `framing=bust`.
-2. **Use the right `@graphic` layout for zero overlap (`split_right` vs `full_scene` vs `overlay_top`):**
-   - Use **`layout=split_right`** for ALL rich/tall graphics (`kinetic_headline`, `hand_draw_reveal`, `animated_chart`, `icon_grid`, `venn_diagram`). In `16:9` it renders side-by-side; in `9:16` it automatically renders as a clean **top 46% graphic + bottom 52% grounded character** split with zero head overlap!
-   - Use **`layout=full_scene`** for dramatic full-screen editorial slides (`comparison_cards`, `brand_endcard`, or full-screen hero charts) — Stage2D centers them automatically over a clean themed backdrop.
-   - Reserve **`layout=overlay_top`** strictly for compact banners (`stat_pill`, `lower_third`, `quote_card`). Do **NOT** override tall charts/cards to `layout=overlay_top`!
-3. **Use `verticalLayout: split_vertical` + `two_shot` for 2-character debates & reactions:** Whenever 2 characters appear together (e.g. presenter + skeptic), set `verticalLayout: split_vertical` in frontmatter and alternate `camera=two_shot` (both characters visible together in 50/50 split-screen with active-speaker spotlight!) with `camera=split_with_graphic` (presenter + top/side Remotion slide!).
-4. **Keep cast scale & prop placement clean and grounded:** Default `@cast` to `scale=1` (stay within `0.95..1.12`) and omit manual `propOffsetX`/`propOffsetY` unless fine-tuning on the Stage2D canvas. Add subtle, cinematic choreography (`toOffsetX=20`, `toScale=1.06`, `loop=float`, `propLoop=bob|sway`, `enter=fade` or `enter=slide_up` with snappy `enterDur=0.25`).
-5. **Use diverse Remotion animated graphics with exact canonical fields:** Mix `kinetic_headline` (`showSplitArrows: true`), `hand_draw_reveal` (`showPenHand: true`), `animated_chart` (`bar`/`area`/`line` + `warningBadge`), `icon_grid` (12 vector icons, animated fill counter), `comparison_cards` (`left:`/`right:` + `bridgeBadge: vs`), `venn_diagram`, `lower_third`, `stat_pill`, `quote_card` (`title:` + `subtitle:`), and `brand_endcard` (`layout=full_scene`, `headline:`, `tagline:`, `handle:`).
-6. **Pick valid emotions, transitions & held props only:** Valid beat emotions are **only** `neutral`, `happy`, `angry`, `sad`, `surprised`, `smug` (never `[excited]` or `[skeptical]`). Valid transitions are `none`, `fade`, `slide`, `wipe`. Never invent unlisted `wear.hold` props (like `whisk`).
-7. **Layer crisp `@sfx` timing:** Pair scene cuts, chart reveals, and punchlines with `whoosh`, `ding`, `pageTurn`, `uiSwitch`, or `vineBoom` at tasteful volumes (`0.25..0.42`).
+- **Header (3 lines):** `title:`, `format: short | youtube | square` (`9:16` / `16:9` / `1:1`), `style: finance | tech | cooking | beauty | fitness | dark | editorial`
+- **Plain-English `cast:` (no JSON!):** Describe looks, clothes, colors, glasses/beard, held prop, and voice (`male`/`female` or Kokoro ID like `am_michael`) in natural English — Stage2D builds full-body grounded CharAI v2 characters automatically.
+- **Scenes & Settings:** `=== Scene Title` + optional `[setting: boardroom | bank | trading | studio | kitchen | podcast | ai lab | gym | classroom | coffee shop]`. Stage2D picks matching backdrops, grounded animated props, and transitions automatically.
+- **Natural Dialogue Cues:** `MARCUS (smug, walk_in): Spoken line.` — accepts **45+ natural moods & actions** (`excited`, `skeptical`, `shocked`, `confident`, `friendly`, `dismissive`, `explaining`, `counting`, `walk_in`, `recoil`, `cheer`, `facepalm`, `clap`, `nod`, `thumbsup`, `shakehead`, `beckon`, etc.). Never fails on natural synonyms!
+- **One-Line Remotion Graphics (auto-laid-out & auto-SFX’d!):**
+  - `+ headline: "THE 3% LOOP" vs "NO OPT-OUT"` → Kinetic Headline (`split_right` + `vineBoom`)
+  - `+ chart: "Every $100 Swipe" | Merchant Fee=3, Your Cashback=1, Bank Keeps=2 | badge="+ 25% APR"` → Animated Bar/Area Chart (`split_right` + `ding`)
+  - `+ draw: "25% APR" | "Compounding debt interest on unpaid balances"` → Hand-Draw Curve Reveal (`split_right` + `pageTurn`)
+  - `+ grid: MERCHANTS vs SHOPPERS | 5/10 dollar | "Frictionless checkout locks in both sides"` → Icon Counter Grid (`split_right` + `uiSwitch`)
+  - `+ compare: "Paying Cash" (Pays 3% markup, $0 cashback) vs "Credit Card" (Same price, 1%+ back, $0 interest)` → Full-Screen Comparison Cards (`full_scene` + `vineBoom`)
+  - `+ venn: "3% Fees" + "25% APR" = "WE WIN" | "The Double-Dip Engine"` → Venn Diagram (`split_right` + `ding`)
+  - `+ quote: "Take 1%+ cashback. Pay $0 interest." — "Autopay in full"` → Quote Card (`overlay_top` + `uiSwitch`)
+  - `+ stat: "3.0%" | "Hidden Interchange Tax"` → Stat Pill (`overlay_top` + `ding`)
+  - `+ endcard: "FOLLOW FOR MORE" | "Hidden Math Behind Your Money" | @wealthlogic` → Brand Endcard (`full_scene` + `whoosh`)
+
+### Simple Script Flagship Example (40 lines → Full Broadcast Reel)
+
+```stage2d
+title: Why It Is Impossible Not To Use Credit Cards
+format: short
+style: finance
+handle: @wealthlogic
+
+cast:
+  marcus: confident male exec in navy suit, gold tie, glasses, stubble, holding clipboard (voice: male)
+  maya: young woman in rust hoodie, wavy hair, sneakers, holding phone (voice: female)
+
+=== Cold Open: The Boardroom Pitch Deck
+[setting: boardroom]
+MARCUS (smug, walk_in): Welcome to our internal credit card pitch deck. Today I will prove why opting out of our cards is mathematically impossible.
+  + headline: "THE 3% LOOP" vs "NO OPT-OUT"
+MAYA (shocked, recoil): Wait — you are literally showing me the trap right on your presentation board?
+MARCUS (friendly, beckon): Because once you see slide one, you will realize your wallet never even got a vote.
+
+=== Slide 1: Value for Merchants, Bait for Shoppers
+[setting: bank]
+MARCUS (explaining): Slide one: tap to pay makes checkout effortless. Merchants get faster lines and bigger carts, while shoppers get hooked by free points.
+  + grid: MERCHANTS vs SHOPPERS | 5/10 dollar | "Frictionless checkout + rewards lock in both sides"
+MAYA (skeptical): Sounds like everyone wins — merchants sell more and I earn rewards. So where is the catch?
+
+=== Slide 2: The 3% Spread & Interest Goldmine
+[setting: finance]
+MARCUS (smug, count): Slide two: we charge the merchant three percent on every swipe, hand you one percent back as cashback, and pocket the spread.
+  + chart: "Every $100 Card Swipe" | Merchant Fee=3, Your Cashback=1, Network Keeps=2 | badge="+ Revolving APR"
+MARCUS (excited, cheer): And because tapping feels painless, people spend more and carry balances — so we collect twenty-five percent interest on top.
+  + draw: "25% APR" | "Compounding debt interest on unpaid balances"
+MARCUS (confident, thumbsup): Interchange fees on every swipe plus compounding debt interest — the house wins twice.
+  + venn: "3% Fees" + "25% APR" = "WE WIN" | "The Double-Dip Engine" | "Swipe spread + revolving interest"
+MAYA (angry, shakehead): Fine! Then I will beat your system by paying strictly in cash.
+
+=== Slide 3: Why Cash Payers Still Lose
+[setting: trading]
+MARCUS (dismissive): Slide three — my favorite. Stores do not print two price tags. They already raised every shelf price by three percent to cover card fees.
+  + compare: "Paying Cash" (Pays 3% Marked-Up Price, Gets $0 Cashback, Subsidizes Card Rewards) vs "Credit Card (Paid in Full)" (Pays Same Shelf Price, Claws Back 1%+ Cashback, $0 Interest With Autopay)
+MAYA (shocked, facepalm): So paying cash still pays the three percent markup — and I lose out on my one percent cashback?
+
+=== Final Slide: Beat The System
+[setting: closing]
+MARCUS (friendly, nod): Exactly. Since the three percent is already baked into the price, use a credit card for at least one percent back — and autopay in full.
+  + quote: "Take your 1%+ cashback. Pay $0 interest." — "Autopay in full every month"
+MAYA (excited, clap): Game changed. Save this before your next checkout and follow for more hidden money math!
+  + endcard: "FOLLOW FOR MORE" | "Hidden Math Behind Your Money" | @wealthlogic
+```
+
+---
+
+## Director’s Mandate — Full-Stack SOTA Output (Simple Script OR `.stage2d` v2)
+
+Whether you use **Simple Script** (recommended for speed & readability) or **full `.stage2d` v2 precision directives** (below), always unlock **CharAI v2** + **Remotion v4** + **Stage2D choreography**:
+
+1. **Prefer `rig: charai` full-body characters (NOT legacy `rig: vector`):** Simple Script `cast:` automatically creates `framing=full` CharAI v2 characters with shoes & held props. In full v2, pick from the **29 built-in CharAI v2 characters** below or declare bespoke **`=== @character <alias>`** CharAI v2 rigs with **`framing=full`** (head-to-toe grounded body with shoes, full-arm gestures, `action=walk_in`, `cheer`, `recoil`, `stepback`, `wave`, `explain`, `count`, `facepalm`).
+2. **Use non-overlapping graphic layouts (`split_right` vs `full_scene` vs `overlay_top`):** Simple Script picks these automatically. In full v2:
+   - Use **`layout=split_right`** for ALL rich/tall graphics (`kinetic_headline`, `hand_draw_reveal`, `animated_chart`, `icon_grid`, `venn_diagram`). In `16:9` it renders side-by-side; in `9:16` it renders a clean **top 46% graphic + bottom 52% grounded character** split with zero head overlap.
+   - Use **`layout=full_scene`** for full-screen editorial slides (`comparison_cards`, `brand_endcard`).
+   - Reserve **`layout=overlay_top`** strictly for compact banners (`stat_pill`, `lower_third`, `quote_card`).
+3. **Use `verticalLayout: split_vertical` + `two_shot` for 2-character debates & reactions:** Simple Script sets this automatically whenever 2+ cast members exist. Alternate `two_shot` (50/50 split-screen face-to-face) with `split_with_graphic` (speaker + Remotion slide).
+4. **Keep cast scale & prop placement grounded:** Keep `@cast` at `scale=1` (`0.95..1.12`) and omit manual `propOffsetX`/`propOffsetY` unless fine-tuning on the canvas.
+5. **Mix diverse Remotion graphics & SFX:** Combine headlines, charts (`bar`/`area`/`line` + `warningBadge`), hand-drawn curves, icon counter grids (12 icons), comparison cards, Venn diagrams, quote cards, and brand endcards with tasteful SFX (`whoosh`, `ding`, `pageTurn`, `uiSwitch`, `vineBoom`).
+6. **In strict `.stage2d` v2 brackets (`[...]`), use valid enum tokens:** Emotions: `neutral`, `happy`, `angry`, `sad`, `surprised`, `smug`. Transitions: `none`, `fade`, `slide`, `wipe`. (In Simple Script parentheses `(...)`, natural words like `(excited)` or `(skeptical)` are auto-mapped!)
 
 ## 1. MECE 4-Domain Architecture
 
@@ -310,35 +379,35 @@ Prefer these ready-to-use `rig: charai` IDs (or override with custom `=== @chara
 
 | ID | Alias | Name | Framing | View | TalkStyle | Voice | Persona |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `niche_pf_host` | `elena` | Elena (Finance Host) | `bust` | `threequarter` | `calm` | `af_bella` | Clear, grounded personal finance educator who breaks compounding math into everyday decisions. |
-| `niche_pf_guest` | `marcus` | Marcus (Skeptical Saver) | `bust` | `threequarter` | `firm` | `am_michael` | Practical, relatable everyday saver asking blunt questions about inflation, cash buffers, and risk. |
-| `niche_pf_quant` | `victor` | Victor (Quant Analyst) | `bust` | `threequarter` | `plain` | `bm_george` | Dry, data-driven analyst citing historical drawdowns, fee drag, and tax efficiency. |
-| `niche_ai_instructor` | `priya` | Priya (AI Instructor) | `bust` | `threequarter` | `calm` | `af_heart` | Crisp technical instructor who turns complex ML and RAG architectures into memorable mental models. |
-| `niche_ai_builder` | `devon` | Devon (ML Engineer) | `bust` | `threequarter` | `excited` | `am_adam` | Pragmatic builder focused on latency, evals, quantization, and shipping local-first models. |
-| `niche_ai_bot` | `aria9` | Aria-9 (AI Lab Bot) | `bust` | `threequarter` | `plain` | `af_sarah` | Witty studio lab assistant delivering concise benchmark comparisons and prompt templates. |
-| `niche_st_founder` | `jordan` | Jordan (Founder) | `bust` | `threequarter` | `excited` | `am_michael` | High-agency startup builder who prizes customer calls, fast shipping, and real MRR traction. |
-| `niche_st_ops` | `claire` | Claire (Product Lead) | `bust` | `threequarter` | `calm` | `af_bella` | Sharp product strategist balancing retention metrics, onboarding clarity, and roadmap focus. |
-| `niche_st_vc` | `grant` | Grant (Seed Investor) | `bust` | `threequarter` | `firm` | `bm_george` | Candid seed investor challenging vanity metrics and looking for unfair distribution advantages. |
-| `niche_bt_host` | `maya` | Maya (Beauty Creator) | `bust` | `threequarter` | `excited` | `af_heart` | Warm, upbeat skincare creator who busts ten-step myths with simple barrier-first routines. |
-| `niche_bt_derm` | `dr` | Dr. Lin (Dermatologist) | `bust` | `threequarter` | `calm` | `af_sarah` | Calm board-certified dermatologist explaining actives, pH, retinoids, and SPF science cleanly. |
-| `niche_ck_chef` | `leo` | Leo (Executive Chef) | `bust` | `threequarter` | `excited` | `am_michael` | Passionate food-science chef teaching restaurant emulsions, heat control, and weeknight shortcuts. |
-| `niche_ck_pastry` | `camille` | Camille (Pastry Chef) | `bust` | `threequarter` | `calm` | `af_bella` | Precise pastry chef who turns baking ratios, hydration, and sourdough myths into simple rules. |
-| `niche_sh_host` | `nora` | Nora (Habit Architect) | `bust` | `threequarter` | `calm` | `bf_emma` | Calm, reflective essayist teaching behavioral loops, friction design, and quiet consistency. |
-| `niche_sh_coach` | `sam` | Sam (Mindset Coach) | `bust` | `threequarter` | `firm` | `bm_george` | Encouraging coach turning vague resolutions into concrete five-minute daily cues. |
-| `niche_sh_guide` | `meera` | Meera (Mindfulness Guide) | `bust` | `threequarter` | `whisper` | `af_heart` | Serene mindfulness teacher guiding breath resets, emotional grounding, and calm focus. |
-| `niche_ft_coach` | `tarek` | Tarek (Strength Coach) | `bust` | `threequarter` | `excited` | `am_adam` | Energetic evidence-based coach cutting through gym bro myths with simple overload programming. |
-| `niche_ft_nutr` | `chloe` | Chloe (Sports Nutritionist) | `bust` | `threequarter` | `calm` | `af_bella` | Clear registered dietitian explaining protein targets, hydration, and realistic meal prep. |
-| `niche_dv_lead` | `kenji` | Kenji (Staff Engineer) | `bust` | `threequarter` | `calm` | `am_michael` | Methodical systems architect focused on p95 latency, caching discipline, and clean abstractions. |
-| `niche_dv_sre` | `zara` | Zara (Principal SRE) | `bust` | `threequarter` | `firm` | `af_bella` | Incisive reliability engineer who shares outage postmortems, alerts, and rollout safeguards. |
-| `niche_hi_narrator` | `arthur` | Arthur (Archivist) | `bust` | `threequarter` | `calm` | `bm_george` | Atmospheric documentary narrator bringing primary sources, maps, and forgotten trade routes alive. |
-| `niche_hi_expl` | `eleanor` | Eleanor (Historian) | `bust` | `threequarter` | `calm` | `bf_emma` | Curious field historian connecting archival letters and cartography to modern headlines. |
-| `niche_ca_manager` | `hannah` | Hannah (Hiring Mgr) | `bust` | `threequarter` | `firm` | `af_bella` | Sharp yet fair hiring manager probing ownership, trade-offs, and measurable impact. |
-| `niche_ca_cand` | `mateo` | Mateo (Candidate) | `bust` | `threequarter` | `calm` | `am_michael` | Thoughtful senior candidate learning to turn nerve-wracking interview prompts into crisp STAR+ stories. |
-| `niche_tr_host` | `sofia` | Sofia (Traveler) | `bust` | `threequarter` | `excited` | `af_heart` | Curious city-break explorer finding affordable transit hacks, side-street cafes, and hidden viewpoints. |
-| `niche_tr_guide` | `diego` | Diego (City Guide) | `bust` | `threequarter` | `calm` | `am_adam` | Laid-back local guide sharing neighborhood pacing, off-peak windows, and authentic food spots. |
-| `niche_gm_host1` | `kai` | Kai (Podcast Host) | `bust` | `threequarter` | `excited` | `am_adam` | Sharp, energetic co-op podcast host championing inventive indie mechanics over bloated sequels. |
-| `niche_gm_host2` | `riya` | Riya (Co-Host) | `bust` | `threequarter` | `excited` | `af_heart` | Witty, analytical co-host dissecting game art direction, pacing, and player-time respect. |
-| `niche_gm_indie` | `pixel` | Pixel (Indie Dev) | `bust` | `threequarter` | `calm` | `am_michael` | Scrappy solo game creator explaining tight core loops, playtest surprises, and pixel polish. |
+| `niche_pf_host` | `elena` | Elena (Finance Host) | `full` | `threequarter` | `calm` | `af_bella` | Clear, grounded personal finance educator who breaks compounding math into everyday decisions. |
+| `niche_pf_guest` | `marcus` | Marcus (Skeptical Saver) | `full` | `threequarter` | `firm` | `am_michael` | Practical, relatable everyday saver asking blunt questions about inflation, cash buffers, and risk. |
+| `niche_pf_quant` | `victor` | Victor (Quant Analyst) | `full` | `threequarter` | `plain` | `bm_george` | Dry, data-driven analyst citing historical drawdowns, fee drag, and tax efficiency. |
+| `niche_ai_instructor` | `priya` | Priya (AI Instructor) | `full` | `threequarter` | `calm` | `af_heart` | Crisp technical instructor who turns complex ML and RAG architectures into memorable mental models. |
+| `niche_ai_builder` | `devon` | Devon (ML Engineer) | `full` | `threequarter` | `excited` | `am_adam` | Pragmatic builder focused on latency, evals, quantization, and shipping local-first models. |
+| `niche_ai_bot` | `aria9` | Aria-9 (AI Lab Bot) | `full` | `threequarter` | `plain` | `af_sarah` | Witty studio lab assistant delivering concise benchmark comparisons and prompt templates. |
+| `niche_st_founder` | `jordan` | Jordan (Founder) | `full` | `threequarter` | `excited` | `am_michael` | High-agency startup builder who prizes customer calls, fast shipping, and real MRR traction. |
+| `niche_st_ops` | `claire` | Claire (Product Lead) | `full` | `threequarter` | `calm` | `af_bella` | Sharp product strategist balancing retention metrics, onboarding clarity, and roadmap focus. |
+| `niche_st_vc` | `grant` | Grant (Seed Investor) | `full` | `threequarter` | `firm` | `bm_george` | Candid seed investor challenging vanity metrics and looking for unfair distribution advantages. |
+| `niche_bt_host` | `maya` | Maya (Beauty Creator) | `full` | `threequarter` | `excited` | `af_heart` | Warm, upbeat skincare creator who busts ten-step myths with simple barrier-first routines. |
+| `niche_bt_derm` | `dr` | Dr. Lin (Dermatologist) | `full` | `threequarter` | `calm` | `af_sarah` | Calm board-certified dermatologist explaining actives, pH, retinoids, and SPF science cleanly. |
+| `niche_ck_chef` | `leo` | Leo (Executive Chef) | `full` | `threequarter` | `excited` | `am_michael` | Passionate food-science chef teaching restaurant emulsions, heat control, and weeknight shortcuts. |
+| `niche_ck_pastry` | `camille` | Camille (Pastry Chef) | `full` | `threequarter` | `calm` | `af_bella` | Precise pastry chef who turns baking ratios, hydration, and sourdough myths into simple rules. |
+| `niche_sh_host` | `nora` | Nora (Habit Architect) | `full` | `threequarter` | `calm` | `bf_emma` | Calm, reflective essayist teaching behavioral loops, friction design, and quiet consistency. |
+| `niche_sh_coach` | `sam` | Sam (Mindset Coach) | `full` | `threequarter` | `firm` | `bm_george` | Encouraging coach turning vague resolutions into concrete five-minute daily cues. |
+| `niche_sh_guide` | `meera` | Meera (Mindfulness Guide) | `full` | `threequarter` | `whisper` | `af_heart` | Serene mindfulness teacher guiding breath resets, emotional grounding, and calm focus. |
+| `niche_ft_coach` | `tarek` | Tarek (Strength Coach) | `full` | `threequarter` | `excited` | `am_adam` | Energetic evidence-based coach cutting through gym bro myths with simple overload programming. |
+| `niche_ft_nutr` | `chloe` | Chloe (Sports Nutritionist) | `full` | `threequarter` | `calm` | `af_bella` | Clear registered dietitian explaining protein targets, hydration, and realistic meal prep. |
+| `niche_dv_lead` | `kenji` | Kenji (Staff Engineer) | `full` | `threequarter` | `calm` | `am_michael` | Methodical systems architect focused on p95 latency, caching discipline, and clean abstractions. |
+| `niche_dv_sre` | `zara` | Zara (Principal SRE) | `full` | `threequarter` | `firm` | `af_bella` | Incisive reliability engineer who shares outage postmortems, alerts, and rollout safeguards. |
+| `niche_hi_narrator` | `arthur` | Arthur (Archivist) | `full` | `threequarter` | `calm` | `bm_george` | Atmospheric documentary narrator bringing primary sources, maps, and forgotten trade routes alive. |
+| `niche_hi_expl` | `eleanor` | Eleanor (Historian) | `full` | `threequarter` | `calm` | `bf_emma` | Curious field historian connecting archival letters and cartography to modern headlines. |
+| `niche_ca_manager` | `hannah` | Hannah (Hiring Mgr) | `full` | `threequarter` | `firm` | `af_bella` | Sharp yet fair hiring manager probing ownership, trade-offs, and measurable impact. |
+| `niche_ca_cand` | `mateo` | Mateo (Candidate) | `full` | `threequarter` | `calm` | `am_michael` | Thoughtful senior candidate learning to turn nerve-wracking interview prompts into crisp STAR+ stories. |
+| `niche_tr_host` | `sofia` | Sofia (Traveler) | `full` | `threequarter` | `excited` | `af_heart` | Curious city-break explorer finding affordable transit hacks, side-street cafes, and hidden viewpoints. |
+| `niche_tr_guide` | `diego` | Diego (City Guide) | `full` | `threequarter` | `calm` | `am_adam` | Laid-back local guide sharing neighborhood pacing, off-peak windows, and authentic food spots. |
+| `niche_gm_host1` | `kai` | Kai (Podcast Host) | `full` | `threequarter` | `excited` | `am_adam` | Sharp, energetic co-op podcast host championing inventive indie mechanics over bloated sequels. |
+| `niche_gm_host2` | `riya` | Riya (Co-Host) | `full` | `threequarter` | `excited` | `af_heart` | Witty, analytical co-host dissecting game art direction, pacing, and player-time respect. |
+| `niche_gm_indie` | `pixel` | Pixel (Indie Dev) | `full` | `threequarter` | `calm` | `am_michael` | Scrappy solo game creator explaining tight core loops, playtest surprises, and pixel polish. |
 
 ## 9. Copy-Ready Production Examples (Validated `.stage2d` v2)
 
